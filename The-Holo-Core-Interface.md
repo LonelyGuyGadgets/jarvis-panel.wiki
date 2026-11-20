@@ -8,7 +8,7 @@ A three-column grid sized roughly `0.73 : 1.6 : 0.73`:
 - **Centre:** the 3D holo-core, with a ring of tick marks around it.
 - **Right:** Pi-hole (blocked today, block rate, blocking on or off), Lights (how many are on, and every lit one named), Audio (active speakers).
 - **Top bar, one line that never wraps:** the title ("L.A.B. // ONLINE" in the author's setup), room temperatures spread between title and clock, then a 24-hour clock.
-- **Bottom:** centred rows of buttons, split into evenly sized lines (the row-balancing logic lives in `logic.js`, `balancedRows`). System buttons first, then lights, then speaker controls that only appear while a speaker is playing.
+- **Bottom:** centred rows of buttons, split into evenly sized lines (the row-balancing logic lives in `logic.js`, `balancedRows`). System buttons first, then lights, then speaker controls that only appear while a speaker is playing. Each group is in alphabetical order.
 
 Boxes are sized to their contents. Anything that is healthy stays calm; a source that is warning or offline changes its colour and the core reacts.
 

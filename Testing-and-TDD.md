@@ -35,7 +35,7 @@ A few examples of behaviours that are specified by tests rather than by comment:
 - The persona demands 24-hour time and `clean()` rewrites "8:40 PM" to "20:40".
 - Every AI's system prompt contains the configured owner name and no unfilled placeholder.
 - Each guest line is a unique, speakable phrase.
-- After an Ultron show, lights that were red or colourless come back white and lights that were off end up off.
+- After an Ultron show, every light ends in its previous on/off state and colour. A fake Home Assistant whose bulbs ignore their first commands proves the after-show check finds and fixes them.
 - Ten buttons split 5 plus 5, never 8 plus 2.
 - Six taps map to the tour, and no tap count is claimed twice.
 

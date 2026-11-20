@@ -26,7 +26,8 @@ Things that bit us, so they do not bite you.
 
 ## Lights
 
-- **Do not leave the house red.** Snapshot before the show, restore afterwards, restore twice (bulbs ignore commands sent mid-blink), fall back to white when the snapshot was red or colourless, and set a hard failsafe.
+- **Do not leave the house red.** Snapshot before the show, restore afterwards, and set a hard failsafe.
+- **Home Assistant's state is what it asked for, not what the bulb did.** Our first restore sent "white" then "off" back to back; Home Assistant showed every light off, and its next poll 23 seconds later found them all still on. Space commands out, then verify against the bulbs after the next poll and retry.
 - **Cloud lights are different.** Govee's cloud is slower, rate limited and may say a device is offline. Blink them on a slower beat and skip offline ones.
 - **Lights that were off should end off**, but with a sensible colour so the next "on" is not red.
 

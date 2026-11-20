@@ -36,15 +36,16 @@ While he reigns, the title turns red and flickers. The title never shows his nam
 
 When a takeover starts, the browser asks the server to run the show (`POST /api/ultron/lights`):
 
-1. **Snapshot** every configured light (power, brightness, colour or colour temperature).
+1. **Snapshot** every configured light (power, brightness, colour or colour temperature). Home Assistant reports no colour for a light that is off, so the panel remembers the colour each light last showed while lit (learned from its regular status polls) and uses that.
 2. **Red and blinking**: all lights go red and blink, Home Assistant lights once a second, Govee cloud lights on a slower beat (the cloud API is rate limited). Lights with no colour, like a smart plug, just blink on and off. Offline lights are skipped.
-3. **Restore** when the show stops: every light is put back to how it was.
+3. **Restore** when the show stops: every light is put back to how it was, on or off, in its own colour and brightness.
 
 Safety features, because a blinking house is only funny for a while:
 
 - **Failsafe:** the show stops by itself after three minutes.
-- **Restore runs twice**, with a short settle between passes, because some bulbs ignore a command sent mid-blink.
-- **Back to white, never red:** if a snapshot was red or had no colour, the light returns to white (4000 K). Lights that were off are set to white and then turned off, so their next "on" is not red.
+- **Spaced out, then checked.** Govee bulbs drop a command that arrives right behind another, and Home Assistant shows the state it *asked for* until its next poll of the bulb (about 20-30 seconds later). So the restore sends each light its colour first, waits, then switches off the ones that were off. About 35 seconds later, after Home Assistant has re-read the bulbs, it compares every light with its snapshot and resends anything still wrong, up to three rounds. Govee cloud lights get the same check, since a restore that runs into the rate limit can half-land.
+- **Never left red:** lights that were off get their remembered colour before they are switched off, so their next "on" is theirs, not Ultron's. A light whose colour was never seen comes back white (4000 K). A light that really was red before the show comes back red.
+- **A new attack during the checks** cancels them and reuses the original snapshot, so the next show still restores the real "before".
 
 ## Related files
 

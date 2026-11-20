@@ -50,7 +50,8 @@ A long run of small, owner-driven refinements, each deployed and looked at:
 - Balanced, centred button rows (10 buttons become 5 plus 5, never 8 plus 2) and smaller bottom buttons clear of the core's tick marks.
 - A single, never-wrapping top bar; the guest AI's name sized to the width of the NUC box and centred between the screen top and that box.
 - 24-hour time everywhere; labels renamed; temperatures always white.
-- Lights always return to white after Ultron.
+- Lights return to their previous on/off state and colour after Ultron, verified against the bulbs and retried.
+- Bottom buttons sorted alphabetically within each group.
 - The 3-tap remark answered by whichever AI is in control.
 - **Long-press the core** to send a guest or Ultron away and bring Jarvis back; **six taps** to start the tour.
 - The owner's name made a setting so the project could be shared.
