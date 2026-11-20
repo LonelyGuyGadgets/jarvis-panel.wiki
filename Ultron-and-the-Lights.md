@@ -1,0 +1,55 @@
+# Ultron takeover and the light show
+
+The villain of the piece. It is the most elaborate easter egg and shows how the browser, the server and the real lights cooperate.
+
+## The takeover
+
+Ultron can appear randomly (about a 1-in-300 chance per minute in daytime when everything is healthy, and more often while he already reigns) or on demand with nine taps or `?ultron`.
+
+Each takeover is a **fixed script** from `jarvis/ultron.py`. A script has four parts, each a list of lines spoken by Jarvis (`jv`) or Ultron (`u`):
+
+- **intro**: the warning and Ultron's greeting,
+- **mid**: the exchange while the fight is on,
+- **jwin**: what is said if Jarvis wins,
+- **uwin**: what is said if Ultron wins.
+
+There are **five takeover scripts** and **three rebellion scripts** (used when Ultron already rules and Jarvis tries to take the house back), plus a set of taunts Ultron delivers now and then during a reign. Every line is a fixed phrase in the voice table, so the browser can only ask for them by key.
+
+## The fight: a tug of war
+
+`logic.js` models it as a tug of war (`makeFight`): `control` is Jarvis's share from 0 to 1, starting at 0.2.
+
+- Every tap on the core adds to Jarvis's share.
+- Time pushes it up or down depending on how strong Ultron rolled for this fight: half of fights favour Jarvis on their own, half favour Ultron, so tapping can still win an uphill fight (`fightOdds`).
+- Random "surges" knock Jarvis back.
+- Reaching 1 means Jarvis wins; reaching 0 means Ultron wins.
+
+On screen: a full-screen red takeover with a centred bar, random screen tearing and glitches, lightning bolts that fork and fly sparks, and Ultron's distorted voice. When Jarvis wins there is a victory effect and his line; when Ultron wins the screen surges and he speaks.
+
+## Reigning
+
+When Ultron wins he **reigns** until the next battle: the panel stays red, Jarvis is muted, the screen keeps glitching now and then, and Ultron taunts at random. The reign is saved in the browser, so a reload does not undo it. A rebellion fight can start by itself (the chance is higher during a reign). You can also end a reign by **long-pressing the core**.
+
+While he reigns, the title turns red and flickers. The title never shows his name; the "ULTRON" mark was removed on purpose.
+
+## The light show (`jarvis/ultron_lights.py`)
+
+When a takeover starts, the browser asks the server to run the show (`POST /api/ultron/lights`):
+
+1. **Snapshot** every configured light (power, brightness, colour or colour temperature).
+2. **Red and blinking**: all lights go red and blink, Home Assistant lights once a second, Govee cloud lights on a slower beat (the cloud API is rate limited). Lights with no colour, like a smart plug, just blink on and off. Offline lights are skipped.
+3. **Restore** when the show stops: every light is put back to how it was.
+
+Safety features, because a blinking house is only funny for a while:
+
+- **Failsafe:** the show stops by itself after three minutes.
+- **Restore runs twice**, with a short settle between passes, because some bulbs ignore a command sent mid-blink.
+- **Back to white, never red:** if a snapshot was red or had no colour, the light returns to white (4000 K). Lights that were off are set to white and then turned off, so their next "on" is not red.
+
+## Related files
+
+- `jarvis/ultron.py`: scripts and taunts.
+- `jarvis/ultron_lights.py`: the light show and restoration.
+- `web/fun.js`: the fight, the effects, reigning and taunts.
+- `web/logic.js`: the tug-of-war model and its odds, fully unit tested.
+- `web/sound.js`: the Ultron voice treatment (see [Voice and sound](Voice-and-Sound)).
