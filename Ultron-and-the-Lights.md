@@ -30,7 +30,15 @@ On screen: a full-screen red takeover with a centred bar, random screen tearing 
 
 When Ultron wins he **reigns** until the next battle: the panel stays red, Jarvis is muted, the screen keeps glitching now and then, and Ultron taunts at random. The reign is saved in the browser, so a reload does not undo it. A rebellion fight can start by itself (the chance is higher during a reign). You can also end a reign by **long-pressing the core**.
 
-While he reigns, the title turns red and flickers. The title never shows his name; the "ULTRON" mark was removed on purpose.
+While he reigns, his name appears in red, flickering, where a guest's name would be, and the title is hidden.
+
+### Asking for him
+
+Saying "Jarvis, let me talk to Ultron" is not a fight: Jarvis hands over, Ultron arrives, and he reigns without any light show, so the room lights are not touched (red room lights belong only to a real fight). An Ultron you asked for is never challenged by a random rebellion. Ask for another AI or Jarvis and he says a short goodbye and leaves.
+
+### Scripts
+
+The battles are plain text in `jarvis/lines/ultron_normal.txt` (20 scripts) and `jarvis/lines/ultron_rebel.txt` (10 scripts, used when he already reigns). One is picked at random, never the same twice in a row.
 
 ## The light show (`jarvis/ultron_lights.py`)
 

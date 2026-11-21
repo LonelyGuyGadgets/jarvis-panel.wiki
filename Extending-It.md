@@ -27,9 +27,9 @@ Add it to `[smart_home.lights]`, `[smart_home.speakers]`, `[govee_cloud.lights."
 3. Add a persona to `INTROS` in `jarvis/brain.py`, and the speaker to the allowed set and `VOICE_PREFIX` in `jarvis/app.py`.
 4. Add a playback treatment in `web/sound.js` if the voice needs one.
 
-## Add an Ultron script
+## Add an Ultron script, or more arrival lines
 
-Add an entry to the script table in `jarvis/ultron.py` with `intro`, `mid`, `jwin` and `uwin` lists of `("jv" | "u", "text")` lines. Keys and phrases are generated for you. If the engine mispronounces a word, spell it phonetically in the text.
+Battles live in `jarvis/lines/ultron_normal.txt` and `ultron_rebel.txt`. Add a block that starts with `== some_id`, then rows of `part speaker: text`, where part is `intro`, `mid`, `jwin` or `uwin` and speaker is `jv` or `u` (2+ intro, 4+ mid, one jwin, one uwin). A guest's arrival lines are one per row in `jarvis/lines/hello_<id>.txt`. `{owner}` is replaced with your name. Keys and phrases are generated for you; if the engine mispronounces a word, spell it phonetically. The files are read by `jarvis/linefiles.py`, which refuses a malformed script at startup.
 
 ## Add a theme, font or button style
 

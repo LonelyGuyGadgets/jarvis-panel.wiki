@@ -42,6 +42,20 @@ The AI's off-the-cuff remarks are not in the fixed table. The server stores the 
 
 A small listener (`deploy/voice-listener.py`) runs on the display device, listens on its microphone, cuts out each spoken phrase and posts it to `/api/command`. The server transcribes it locally with Whisper (`small.en`, CPU, int8) and a parser maps it onto a **small fixed set** of existing actions: lights on or off by name, speaker volume and play or pause, pausing Pi-hole, a status question. Anything else goes to the AI butler for a spoken answer. It is deliberately modest, since the author already has a smart speaker for lights.
 
+Voice commands also include:
+
+- **Hand-over:** "Jarvis, let me talk to EDITH" (or FRIDAY, JOCASTA, Ultron, or Jarvis to bring him back). The server records who is in control and the page does the staging. See [The AI butler and guest AIs](The-AI-Butler-and-Guests).
+- **Mute:** "Jarvis, mute", "be quiet", "shush", "turn the sound off" and "Jarvis, unmute" / "sound on". Every open panel applies it to itself. Phrases about the room speakers or music ("mute the speakers", "turn the volume down") are left for the speaker commands.
+- **Wake word:** "Jarvis", or the name of the AI currently in control. Answers come back in that AI's voice.
+
+## The mute button
+
+The top bar has a small speaker icon. Tap it to mute the voice and sound effects (it turns red with a cross) and tap again to bring them back. The choice is stored per browser, so you can mute a laptop tab without touching the wall display.
+
+## The boot briefing
+
+After the power-up greeting the page asks `POST /api/briefing`. `jarvis/briefing.py` builds a plain-text rundown from live status (problems first, then one short clause per healthy system, or "All systems nominal") and publishes it as a spoken reply in Jarvis's voice. It does not use the LLM, it has a 20 second repeat guard, and it is skipped in tour mode or when no voice is configured.
+
 The listener also posts raw sound levels to `/api/audio-level`, which is what makes the core pulse to the room.
 
 ## Setup tips

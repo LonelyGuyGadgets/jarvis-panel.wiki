@@ -28,6 +28,7 @@ Details:
 | The title | cycles the colour theme (a toast names it) |
 | The clock | cycles the font |
 | The status word | cycles the button style |
+| The speaker icon | mutes or unmutes the voice (remembered per browser) |
 | A button | acts, or fills a ring while you hold (see [The holo-core interface](The-Holo-Core-Interface)) |
 | Anywhere while idle | wakes the screen (the first touch only wakes) |
 
@@ -57,6 +58,8 @@ Parameters combine, for example `?noboot&guest=friday`.
 | `GET /api/voice/reply/{id}` | WAV of a stored AI reply |
 | `POST /api/quip` | ask the AI for a remark (optional speaker) |
 | `POST /api/command` | a transcribed voice command |
+| `POST /api/control` | the panel reports which AI is in control |
+| `POST /api/briefing` | speak the status briefing |
 | `POST/GET /api/audio-level` | room sound level for the pulsing core |
 | `GET /api/guests/scripts`, `GET /api/ultron/scripts` | the fixed scripts for the page |
 | `POST /api/ultron/lights` | start or stop the light show |

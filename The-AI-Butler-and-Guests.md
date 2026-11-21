@@ -25,7 +25,7 @@ Now and then Jarvis cedes control to a guest, who takes over for **8 to 12 minut
 | F.R.I.D.A.Y. | stately, composed, faintly amused and English | gold (`#ffd24a`) | `f_` |
 | JOCASTA | cool, theatrically sinister but never cruel; Ultron's counterpart | violet (`#b36bff`) | `jo_` |
 
-Each guest has a script of fixed lines: a **cede** line (Jarvis hands over), a **hello**, several **quips** that surface during the stay, a **goodbye**, and a **back** line when Jarvis returns. These are fixed phrases in the voice table, so they are cached WAVs and the page can only ask for them by key.
+Each guest has a script of fixed lines: a **cede** line (Jarvis hands over), a pool of 20 **hello** lines (one is picked at random each arrival, never the same twice in a row; they live in `jarvis/lines/hello_<id>.txt`, one per row), several **quips** that surface during the stay, a **goodbye**, and a **back** line when Jarvis returns. These are fixed phrases in the voice table, so they are cached WAVs and the page can only ask for them by key.
 
 During a stay:
 
@@ -35,6 +35,12 @@ During a stay:
 - A guest arrives randomly about once every few hours of healthy daytime (roughly a 1-in-240 chance each minute between 09:00 and 22:00, when everything is healthy), or you can summon one with four taps or `?guest=edith`.
 
 Long-pressing the core sends the guest away and brings Jarvis back with his "back" line.
+
+### Handing over by voice
+
+"Jarvis, let me talk to EDITH" (also FRIDAY, JOCASTA, Ultron, or Jarvis) makes that AI take over with no timer: it keeps the panel until you ask for someone else. The listener then accepts "Jarvis" plus the name of the AI in control. Going from one AI to another never brings Jarvis back in between: the one leaving says goodbye and the next arrives. A restart of the server or of the kiosk page always returns to Jarvis.
+
+The server tracks who is in control (`control` in `/api/status`, reported by the panel through `POST /api/control`). A switch is published in `/api/status` as a voice event of kind `switch` with a `who`, and the page calls `Fun.switchTo`.
 
 ## Who answers a remark
 
@@ -49,7 +55,7 @@ All five personas are in the `INTROS` table in `brain.py`. Each one is told it i
 
 ## Voice-command questions
 
-If you ask a question out loud (see [Voice and sound](Voice-and-Sound)), the server answers as Jarvis, because the browser does not tell the server who is currently in control. Teaching it to is a natural next step; see [Extending it](Extending-It).
+If you ask a question out loud (see [Voice and sound](Voice-and-Sound)), the server answers as whoever is in control, in that AI's persona and voice. The panel tells the server through `POST /api/control` whenever control changes.
 
 ## Writing your own guest
 

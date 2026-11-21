@@ -3,8 +3,8 @@
 ## Running the tests
 
 ```bash
-python -m pytest -q            # server: 210 tests
-node --test web/logic.test.js  # panel logic: 37 tests
+python -m pytest -q            # server: about 260 tests
+node --test web/logic.test.js  # panel logic: about 38 tests
 ```
 
 No hardware, network or audio is needed. Both suites run in about ten seconds.
