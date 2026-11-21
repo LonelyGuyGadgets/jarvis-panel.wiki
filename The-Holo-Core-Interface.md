@@ -22,10 +22,23 @@ Every part of the core is data as geometry (`web/holo.js`):
 | Four gyroscope rings | one satellite each: host (octahedron), Plex (tetrahedron), disks (cube), Pi-hole (icosahedron). Orbit speed is activity, colour is state, and trouble makes the satellite swell and pulse |
 | Outer tilted ring | one bead per light, glowing when the light is on |
 | Second tilted ring | one diamond per speaker; pulses while playing, size follows volume |
-| Flat tick dial | the lit proportion is overall health, with a scanner tick sweeping it |
+| Flat tick dial | the lit proportion is overall health, with a scanner tick sweeping it (see [Reading the tick ring](#reading-the-tick-ring)) |
 | Shockwave rings | amber or red pulses leaving the core when something is wrong |
 
 You can drag to spin it; it eases back. While a track plays, the core takes the colour of the album art; with the tablet's microphone listener it pulses to the room's sound.
+
+## Reading the tick ring
+
+The ring of 60 tick marks around the core is an overall health gauge, like a battery bar.
+
+- **How full it is:** every monitored source counts as 1 when healthy, one half when warning, and 0 when offline. Sources that are not configured are left out. The lit share of the ring is the average. With six sources, one in warning lights about 58 of the 60 ticks. The calculation is `health_percent` in `jarvis/status.py`, and the lit count is rounded (`setHealthRing` in `app.js`, the same maths in `holo.js`). Lost link drops it to zero.
+- **Colour:** the lit ticks take the core's colour: cyan when healthy, amber for attention, red for critical, or a guest AI's colour during a takeover. The word under the core (SYSTEMS NOMINAL, ATTENTION, CRITICAL) follows the same colour.
+- **The sweep:** one extra tick travels round the ring all the time. It is only a scanner animation and carries no meaning.
+- **Long ticks:** every fifth tick is slightly longer so the ring reads like a clock face.
+- **The arc:** a thin circular arc inside the ring fills to the same percentage.
+- **Known warnings count:** a source that stays in warning, such as a disk array with a failing parity disk, keeps the ring a little short of full until it is fixed.
+
+The 3D version (`holo.js`) and a flat SVG version (`app.js`) draw the same gauge; the flat one is what you see when WebGL is unavailable.
 
 ## Colour as state
 
