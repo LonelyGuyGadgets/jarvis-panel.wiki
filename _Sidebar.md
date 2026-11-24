@@ -24,3 +24,11 @@
 - [Configuration](Configuration-Reference)
 - [Extending it](Extending-It)
 - [Gotchas](Gotchas-and-Lessons-Learned)
+
+**The homelab**
+- [Overview](Homelab-Overview)
+- [Storage pool](Homelab-Storage-Pool)
+- [Docker stacks](Homelab-Docker-Stacks)
+- [Remote access](Homelab-Remote-Access)
+- [Pi-hole](Homelab-Pi-hole)
+- [Backups](Homelab-Backups)
